@@ -15,22 +15,89 @@
     .brand-name span { color: #38bdf8; }
     .badge { background: #1e293b; color: #38bdf8; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #38bdf844; }
 
-    /* القسم الترحيبي مع الشعار البارز في الوسط */
+    /* القسم الترحيبي */
     .hero { text-align: center; padding: 3rem 1rem 2.5rem; background: radial-gradient(circle at center, #1e3a8a 0%, #0b1120 75%); }
-    .center-logo-wrapper { display: flex; justify-content: center; margin-bottom: 1.5rem; }
-    .center-logo {
+
+    /* =========================================
+       تأثير الضوء المتحرك للشعار (شبيه Google TV)
+       ========================================= */
+    .center-logo-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .gtv-glow-box {
+      position: relative;
       max-width: 340px;
       width: 85%;
+      border-radius: 20px;
+      padding: 4px; /* سمك الإطار الضوئي المتحرك */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.35);
+    }
+
+    /* الحلقة الضوئية الدوارة حول الشعار */
+    .gtv-glow-box::before {
+      content: "";
+      position: absolute;
+      width: 160%;
+      height: 160%;
+      background: conic-gradient(
+        from 0deg,
+        #38bdf8,
+        #3b82f6,
+        #8b5cf6,
+        #06b6d4,
+        #ffffff,
+        #38bdf8
+      );
+      animation: rotateGlow 3.5s linear infinite;
+      z-index: 1;
+    }
+
+    /* لمعة ضوئية تعبر فوق الصورة باستمرار */
+    .gtv-glow-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 100%
+      );
+      transform: skewX(-25deg);
+      animation: lightSweep 4s ease-in-out infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .center-logo {
+      position: relative;
+      width: 100%;
       height: auto;
-      border-radius: 18px;
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 30px rgba(14, 165, 233, 0.45);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 16px;
+      display: block;
+      z-index: 2;
     }
-    .center-logo:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.7);
+
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
+
+    @keyframes lightSweep {
+      0%, 40% { left: -150%; }
+      100% { left: 200%; }
+    }
+    /* ========================================= */
 
     .hero h1 { font-size: 2rem; margin-bottom: 0.6rem; color: #ffffff; }
     .hero p { color: #94a3b8; max-width: 600px; margin: 0 auto 1.5rem; }
@@ -72,10 +139,12 @@
     <span class="badge">تطبيقات Android TV</span>
   </header>
 
-  <!-- الواجهة الرئيسية مع الشعار في الوسط -->
+  <!-- الواجهة الرئيسية مع الشعار والضوء المتحرك -->
   <section class="hero">
     <div class="center-logo-wrapper">
-      <img src="logo.png" alt="Karrar 3 Store Logo" class="center-logo">
+      <div class="gtv-glow-box">
+        <img src="logo.png" alt="Karrar 3 Store Logo" class="center-logo">
+      </div>
     </div>
     <h1>متجر تطبيقات الشاشات الذكية</h1>
     <p>حمل أفضل تطبيقات الرياضة، الأفلام والمسلسلات، IPTV، والأدوات لأجهزة Android TV بروابط مباشرة.</p>
@@ -90,7 +159,7 @@
       للتثبيت السريع على الشاشة: افتح تطبيق <strong>Downloader</strong> واكتب رابط موقعنا مباشرة لتحميل التطبيقات بسهولة.
     </div>
 
-    <!-- الأقسام الخمسة المطلوبة -->
+    <!-- الأقسام الخمسة -->
     <div class="categories">
       <button class="cat-btn active" onclick="filterCategory('all', this)">الكل</button>
       <button class="cat-btn" onclick="filterCategory('sports', this)">الرياضة</button>
@@ -102,7 +171,7 @@
     <!-- قائمة التطبيقات -->
     <div class="grid" id="appsGrid">
 
-      <!-- قسم الرياضة (data-category="sports") -->
+      <!-- قسم الرياضة -->
       <div class="app-card" data-category="sports">
         <div>
           <div class="app-header">
@@ -117,7 +186,7 @@
         <a href="ضع_رابط_التحميل_المباشر_هنا.apk" class="download-btn">تحميل APK</a>
       </div>
 
-      <!-- قسم أفلام ومسلسلات (data-category="movies") -->
+      <!-- قسم أفلام ومسلسلات -->
       <div class="app-card" data-category="movies">
         <div>
           <div class="app-header">
@@ -132,7 +201,7 @@
         <a href="ضع_رابط_التحميل_المباشر_هنا.apk" class="download-btn">تحميل APK</a>
       </div>
 
-      <!-- قسم IPTV (data-category="iptv") -->
+      <!-- قسم IPTV -->
       <div class="app-card" data-category="iptv">
         <div>
           <div class="app-header">
@@ -147,7 +216,7 @@
         <a href="ضع_رابط_التحميل_المباشر_هنا.apk" class="download-btn">تحميل APK</a>
       </div>
 
-      <!-- قسم الأدوات (data-category="tools") -->
+      <!-- قسم الأدوات -->
       <div class="app-card" data-category="tools">
         <div>
           <div class="app-header">
@@ -162,7 +231,7 @@
         <a href="ضع_رابط_التحميل_المباشر_هنا.apk" class="download-btn">تحميل APK</a>
       </div>
 
-      <!-- قسم الأدوات (data-category="tools") -->
+      <!-- قسم الأدوات -->
       <div class="app-card" data-category="tools">
         <div>
           <div class="app-header">
@@ -174,40 +243,3 @@
           </div>
           <p class="app-desc">نقل التطبيقات والملفات من هاتفك الأندرويد إلى الشاشة الذكية لاسلكياً وبسرعة فائقة.</p>
         </div>
-        <a href="ضع_رابط_التحميل_المباشر_هنا.apk" class="download-btn">تحميل APK</a>
-      </div>
-
-    </div>
-  </div>
-
-  <footer>
-    <p>جميع الحقوق محفوظة &copy; 2026 - Karrar 3 Store</p>
-  </footer>
-
-  <!-- كود البحث والفلترة التلقائية -->
-  <script>
-    function filterApps() {
-      const input = document.getElementById('searchInput').value.toLowerCase();
-      const cards = document.querySelectorAll('.app-card');
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(input) ? 'flex' : 'none';
-      });
-    }
-
-    function filterCategory(category, btn) {
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const cards = document.querySelectorAll('.app-card');
-      cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
-
-</body>
-</html>
