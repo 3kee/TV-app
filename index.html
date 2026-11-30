@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>karrar store</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --secondary: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --code-bg: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 15px 50px;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: var(--card);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--primary); }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .cat-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .app-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .app-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: rgba(2, 132, 199, 0.2);
+      color: #38bdf8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .code-box {
+      background: var(--code-bg);
+      border: 1px dashed #475569;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .code-box span { color: #fbbf24; font-weight: bold; }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-secondary:hover { background: #475569; }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #10b981;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>karrar store</h1>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن تطبيق..." onkeyup="filterApps()">
+    </div>
+    <div class="categories" id="categoryButtons">
+      <button class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
+      <button class="cat-btn" onclick="setCategory('رياضة', this)">رياضة</button>
+      <button class="cat-btn" onclick="setCategory('سينما', this)">سينما</button>
+      <button class="cat-btn" onclick="setCategory('ادوات', this)">ادوات</button>
+      <button class="cat-btn" onclick="setCategory('IPTV', this)">IPTV</button>
+    </div>
+  </header>
+
+  <div class="apps-grid" id="appsGrid"></div>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; karrar store
+  </footer>
+</div>
+
+<div class="toast" id="toast">تم النسخ بنجاح 📋</div>
+
+<script>
+  const appsData = [
+    {
+      name: "تطبيق الرياضة المباشر",
+      category: "رياضة",
+      version: "v 2.7",
+      icon: "https://flaticon.com",
+      code: "232425",
+      downloadUrl: "https://example.com",
+      extraLabel: "",
+      extraUrl: ""
+    },
+    {
+      name: "تطبيق السينما والمسلسلات",
+      category: "سينما",
+      version: "v 4.5.10",
+      icon: "https://flaticon.com",
+      code: "",
+      downloadUrl: "https://example.com",
+      extraLabel: "تحميل المشغل",
+      extraUrl: "https://example.com"
+    },
+    {
+      name: "إرسال الملفات للتلفاز",
+      category: "ادوات",
+      version: "v 1.0.0",
+      icon: "https://flaticon.com",
+      code: "",
+      downloadUrl: "https://example.com",
+      extraLabel: "",
+      extraUrl: ""
+    },
+    {
+      name: "IPTV Smarters Pro",
+      category: "IPTV",
+      version: "v 5.0",
+      icon: "https://flaticon.com",
+      code: "5050",
+      downloadUrl: "https://example.com",
+      extraLabel: "رابط احتياط",
+      extraUrl: "https://example.com"
+    }
+  ];
+
+  let currentCategory = "الكل";
+
+  function renderApps(list) {
+    const grid = document.getElementById("appsGrid");
+    grid.innerHTML = "";
+
+    list.forEach(app => {
+      const codeHtml = app.code
+        ? `<div class="code-box" onclick="copyCode('${app.code}')">
+             <div>الكود: <span>${app.code}</span></div>
+             <small>نسخ 📋</small>
+           </div>`
+        : "";
+
+      const extraBtnHtml = (app.extraLabel && app.extraUrl)
+        ? `<a href="${app.extraUrl}" target="_blank" class="btn btn-secondary">${app.extraLabel}</a>`
+        : "";
+
+      grid.innerHTML += `
+        <div class="app-card">
+          <div>
+            <div class="app-header">
+              <img src="${app.icon}" alt="${app.name}" class="app-icon">
+              <div class="app-info">
+                <h3>${app.name}</h3>
+                <div class="app-meta">
+                  <span class="badge">${app.category}</span>
+                  <span>${app.version}</span>
+                </div>
+              </div>
+            </div>
+            ${codeHtml}
+          </div>
+          <div class="btn-group">
+            <a href="${app.downloadUrl}" target="_blank" class="btn btn-primary">تحميل</a>
+            ${extraBtnHtml}
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function setCategory(category, btn) {
+    currentCategory = category;
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    filterApps();
+  }
+
+  function filterApps() {
+    const query = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = appsData.filter(app => {
+      const matchesCat = currentCategory === "الكل" || app.category === currentCategory;
+      const matchesText = app.name.toLowerCase().includes(query);
+      return matchesCat && matchesText;
+    });
+    renderApps(filtered);
+  }
+
+  function copyCode(text) {
+    navigator.clipboard.writeText(text);
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2000);
+  }
+
+  renderApps(appsData);
+</script>
+
+</body>
+</html>
