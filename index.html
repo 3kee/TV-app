@@ -212,6 +212,33 @@
     <p>لمشاهدة أحدث الأفلام والمسلسلات</p>
     <a href="رابط_التحميل_المباشر_هنا" class="download-btn" target="_blank">تحميل التطبيق</a>
   </div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // تحديد جميع أزرار الأقسام وبطاقات التطبيقات
+    const buttons = document.querySelectorAll("button, .category-btn, .filter-btn");
+    const cards = document.querySelectorAll(".app-card");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", function () {
+        const selectedCategory = this.textContent.trim();
+        const validCategories = ["الكل", "الرياضة", "أفلام ومسلسلات", "IPTV", "الأدوات"];
+
+        // التأكد أن الزر المضغوط هو أحد أزرار الأقسام
+        if (!validCategories.includes(selectedCategory)) return;
+
+        // تصفية البطاقات وإظهار المطابق فقط
+        cards.forEach(card => {
+          const cardCategory = card.getAttribute("data-category");
+          if (selectedCategory === "الكل" || cardCategory === selectedCategory) {
+            card.style.display = ""; // إظهار البطاقة
+          } else {
+            card.style.display = "none"; // إخفاء البطاقة
+          }
+        });
+      });
+    });
+  });
+</script>
 
 </div>
 
