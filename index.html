@@ -1,5 +1,57 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+  <style>
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .app-card {
+    background: #1e1e2e;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+  .app-card:hover {
+    transform: translateY(-5px);
+  }
+  .app-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 18px;
+    object-fit: cover;
+    margin-bottom: 12px;
+  }
+  .app-card h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+  }
+  .app-card p {
+    font-size: 13px;
+    color: #b0b0c0;
+    margin-bottom: 15px;
+  }
+  .download-btn {
+    display: inline-block;
+    background: #00a8ff;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .download-btn:hover {
+    background: #0097e6;
+  }
+</style>
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -142,4 +194,25 @@
       <button class="cat-btn" onclick="filterCategory('iptv', this)">IPTV</button>
       <button class="cat-btn" onclick="filterCategory('tools', this)">الأدوات</button>
     </div>
+    <div class="apps-grid" id="appsContainer">
+
+  <!-- بداية بطاقة التطبيق الأول (انسخ من هنا لإضافة تطبيق جديد) -->
+  <div class="app-card" data-category="الرياضة">
+    <img src="https://github.io" alt="اسم التطبيق">
+    <h3>اسم التطبيق هنا</h3>
+    <p>وصف قصير للتطبيق ومميزاته</p>
+    <a href="رابط_التحميل_المباشر_هنا" class="download-btn" target="_blank">تحميل التطبيق</a>
+  </div>
+  <!-- نهاية بطاقة التطبيق الأول -->
+
+  <!-- مثال لتطبيق ثاني في قسم الأفلام -->
+  <div class="app-card" data-category="أفلام ومسلسلات">
+    <img src="رابط_صورة_الأيقونة" alt="اسم التطبيق الثاني">
+    <h3>تطبيق الأفلام</h3>
+    <p>لمشاهدة أحدث الأفلام والمسلسلات</p>
+    <a href="رابط_التحميل_المباشر_هنا" class="download-btn" target="_blank">تحميل التطبيق</a>
+  </div>
+
+</div>
+
 
