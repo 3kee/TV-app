@@ -239,6 +239,59 @@
     });
   });
 </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.querySelector("input[type='text'], input[type='search'], input");
+    const buttons = document.querySelectorAll("button, .category-btn, .filter-btn");
+    const cards = document.querySelectorAll(".app-card");
+    const noResultsMsg = document.getElementById("noResultsMessage");
+    const validCategories = ["الكل", "الرياضة", "أفلام ومسلسلات", "IPTV", "الأدوات"];
+    
+    let currentCategory = "الكل";
+
+    function filterApps() {
+      const searchText = searchInput ? searchInput.value.toLowerCase().trim() : "";
+      let visibleCount = 0; // عداد للتطبيقات الظاهرة
+
+      cards.forEach(card => {
+        const cardCategory = card.getAttribute("data-category");
+        const appTitle = card.querySelector("h3") ? card.querySelector("h3").textContent.toLowerCase() : "";
+        const appDesc = card.querySelector("p") ? card.querySelector("p").textContent.toLowerCase() : "";
+
+        const matchesCategory = (currentCategory === "الكل" || cardCategory === currentCategory);
+        const matchesSearch = (appTitle.includes(searchText) || appDesc.includes(searchText));
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = ""; // إظهار التطبيق
+          visibleCount++; // زيادة العداد
+        } else {
+          card.style.display = "none"; // إخفاء التطبيق
+        }
+      });
+
+      // إظهار أو إخفاء رسالة "لا يوجد تطبيق" بناءً على العداد
+      if (noResultsMsg) {
+        noResultsMsg.style.display = (visibleCount === 0) ? "block" : "none";
+      }
+    }
+
+    // 1. تفعيل البحث الفوري عند الكتابة
+    if (searchInput) {
+      searchInput.addEventListener("input", filterApps);
+    }
+
+    // 2. تفعيل أزرار الأقسام
+    buttons.forEach(button => {
+      button.addEventListener("click", function () {
+        const selected = this.textContent.trim();
+        if (!validCategories.includes(selected)) return;
+        
+        currentCategory = selected;
+        filterApps();
+      });
+    });
+  });
+</script>
 
 </div>
 
